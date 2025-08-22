@@ -93,28 +93,34 @@ int _write(int fd, unsigned char *buf, int len) {
 
 long map(long x, long in_min, long in_max, long out_min, long out_max)
 {
-	return (x - in_min) * (out_max - out_min + 1) / (in_max - in_min + 1) + out_min;
+	return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
 }
 
-int readADC (void)
+int readADC(void)
 {
-	HAL_ADC_Start (&hadc1);
-	HAL_ADC_PollForConversion(&hadc1, 100);
-	uint16_t ADC_VAL = HAL_ADC_GetValue (&hadc1);
-	HAL_ADC_Stop(&hadc1);
-	int val = map(ADC_VAL, 0, 4095, 0, 100);
-	return val;
-}
+    uint16_t ADC_VAL = 0;
 
-uint16_t ReadADC(void)
-{
-  HAL_ADC_Start(&hadc1);
-  if (HAL_ADC_PollForConversion(&hadc1, 100) == HAL_OK)  // Timeout in ms
-  {
-    uint32_t adc_value = HAL_ADC_GetValue(&hadc1);
-    return (uint16_t)adc_value;  // Safe cast since value is <= 4095
-  }
-   return 0xFFFF;
+    // Start ADC conversion
+    if (HAL_ADC_Start(&hadc1) != HAL_OK) {
+        return -1; // Error starting ADC
+    }
+
+    // Wait for conversion with timeout
+    if (HAL_ADC_PollForConversion(&hadc1, 100) != HAL_OK) {
+        HAL_ADC_Stop(&hadc1);
+        return -1; // Conversion timeout/error
+    }
+
+    // Get the converted value
+    ADC_VAL = HAL_ADC_GetValue(&hadc1);
+
+    // Stop ADC
+    HAL_ADC_Stop(&hadc1);
+
+    // Map 12-bit ADC value (0-4095) to 0-100 range
+    int val = map(ADC_VAL, 0, 4095, 0, 100);
+
+    return val;
 }
 /* USER CODE END 0 */
 

@@ -55,7 +55,6 @@ void Error_Handler(void);
 /* USER CODE BEGIN EFP */
 int readADC(void);
 long map(long x, long in_min, long in_max, long out_min, long out_max);
-uint16_t ReadADC(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
