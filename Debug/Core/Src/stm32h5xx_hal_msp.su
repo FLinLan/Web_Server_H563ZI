@@ -1,0 +1,9 @@
+../Core/Src/stm32h5xx_hal_msp.c:64:6:HAL_MspInit	8	static
+../Core/Src/stm32h5xx_hal_msp.c:86:6:HAL_ADC_MspInit	48	static
+../Core/Src/stm32h5xx_hal_msp.c:127:6:HAL_ADC_MspDeInit	16	static
+../Core/Src/stm32h5xx_hal_msp.c:158:6:HAL_ETH_MspInit	64	static
+../Core/Src/stm32h5xx_hal_msp.c:231:6:HAL_ETH_MspDeInit	16	static
+../Core/Src/stm32h5xx_hal_msp.c:277:6:HAL_RNG_MspInit	288	static
+../Core/Src/stm32h5xx_hal_msp.c:311:6:HAL_RNG_MspDeInit	16	static
+../Core/Src/stm32h5xx_hal_msp.c:333:6:HAL_UART_MspInit	312	static
+../Core/Src/stm32h5xx_hal_msp.c:381:6:HAL_UART_MspDeInit	16	static
